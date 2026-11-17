@@ -1,0 +1,16 @@
+# 历史备份快照：体积大且高度重复，不入库（本地保留）
+*备份*.html
+backup/
+*.bak
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.workbuddy/
+
+# 临时文件
+*.tmp
+*.log
