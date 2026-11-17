@@ -4,6 +4,9 @@
 
 不需要后端、不需要构建、不需要联网。双击 `index.html` 就能用。
 
+> **在线使用**：<https://aquajcl.github.io/poetry-metre-studio/>
+> **源码仓库**：<https://github.com/AQUAjcl/poetry-metre-studio>
+
 ---
 
 ## 快速开始
@@ -25,7 +28,7 @@ python -m http.server 8080
 
 **方式三：在线使用**
 
-开启 GitHub Pages 后访问 `https://<你的用户名>.github.io/<仓库名>/`。
+直接访问 <https://aquajcl.github.io/poetry-metre-studio/>（由 GitHub Pages 托管）。
 
 ---
 
