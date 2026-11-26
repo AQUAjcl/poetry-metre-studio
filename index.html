@@ -881,8 +881,8 @@ html[data-theme="dark"] .poem-card.remote .pc-tag { background: rgba(43, 109, 14
             <button class="btn ghost" id="btnPrint">打印 / PDF</button>
           </div>
           <button class="btn ai-btn" id="btnAIOpen">✨ AI 帮写 · 多方案</button>
-          <label class="opt-row" title="勾选：一次上屏／粘贴多个字时，后面的字整体后移。取消：就地覆盖，后面的字一律不动。单字输入（含改字）永远是覆盖当前格。">
-            <input type="checkbox" id="optShift" checked>
+          <label class="opt-row" title="默认不勾选：一次上屏／粘贴多个字时就地覆盖，后面的字一律不动。勾选后改为顺延，原有字整体后移。单字输入（含改字）始终只影响当前格。">
+            <input type="checkbox" id="optShift">
             <span>多字上屏 / 粘贴时顺延</span>
           </label>
           <div class="hint" id="saveHint">输入自动存入本机浏览器，关闭页面不会丢失。误删可点「撤回」或按 Ctrl/⌘ + Z。</div>
@@ -918,14 +918,14 @@ html[data-theme="dark"] .poem-card.remote .pc-tag { background: rgba(43, 109, 14
       <div class="quick-fill">
         <div class="qf-head">
           <button class="qf-toggle" id="qfToggle"><span>✎</span> 一次填入整首 <span class="qf-arrow">▾</span></button>
-          <span class="qf-inline-tip">在任意括号输入或粘贴多个字，后面的格子都会自动顺延填入</span>
+          <span class="qf-inline-tip">在任意括号输入或粘贴多个字，从该格起就地覆盖，后面的字不会被挤走</span>
         </div>
         <div class="qf-body" id="qfBody" style="display:none">
           <textarea id="qfText" spellcheck="false" placeholder="把一句或一整首诗粘贴到这里：朝辞白帝彩云间，千里江陵一日还……&#10;标点、空格、换行、标题都不用管，工具只取汉字。"></textarea>
           <div class="qf-actions">
             <button class="btn primary" id="btnQfFill">按格填入</button>
             <button class="btn" id="btnQfClear">清空输入</button>
-            <span class="hint" id="qfHint">此处为「覆盖整篇」：从第一格起重写。括号里直接输入／粘贴则是「顺延插入」，原有字向后移</span>
+            <span class="hint" id="qfHint">此处为「覆盖整篇」：从第一格起重写。括号里直接输入／粘贴同样是就地覆盖，后面的字不会移动</span>
           </div>
         </div>
       </div>
@@ -1044,11 +1044,11 @@ html[data-theme="dark"] .poem-card.remote .pc-tag { background: rgba(43, 109, 14
     <h4>一、填字</h4>
     <ul>
       <li>每格只填一个汉字，填完自动跳下一格。</li>
-      <li><b>单字替换、多字顺延</b>：在已填的格里直接打一个字，是<b>替换</b>这一格，不会把后面的字挤走（先在后面填好字、再回头补前面的格，后面的内容一律不动）；一次进入两个以上汉字（输入法整句、粘贴）才从该格起<b>向后顺延</b>。</li>
-      <li><b>不想顺延可关掉</b>：左栏「多字上屏 / 粘贴时顺延」取消勾选后，一次进入多个字也改为<b>就地覆盖</b>，后面的字永远不动。</li>
-      <li><b>空格 / 标点不占格</b>：空格、全角空格、换行、Tab 在格内一律无效，既不填字也不跳格、不会引起顺延；需要跳格请用方向键。</li>
-      <li><b>任意括号顺延</b>：在任何一个括号里一次输入或粘贴多个字（含标点、换行也无妨，工具只取汉字），新字从该格起依次写入，这一格及后面原有的字会整体向后顺延，不会被覆盖；末尾放不下的字会提示溢出。输入法一次上屏多个字同样生效。</li>
-      <li><b>覆盖整篇</b>：展开谱面上方「一次填入整首」，粘贴后点「按格填入」，则从第一格起重写全篇，原有内容被覆盖。需要「插入」还是「重写」，用这两个入口区分。</li>
+      <li><b>任何输入都只动当前位置</b>：在已填的格里打一个字是<b>替换</b>这一格；一次进入两个以上汉字（输入法整句、粘贴一段）则从该格起<b>依次就地覆盖</b>，后面的字<b>不会被挤走、不会后移</b>（先在后面填好、再回头补前面的格，这个用法完全安全）。</li>
+      <li><b>确实要“插入并后移”</b>：左栏勾选「多字上屏 / 粘贴时顺延」后才启用，一次进入多个字会从该格起插入，原有字整体后移；<b>默认不勾选</b>，避免误操作把后面的词推走。</li>
+      <li><b>空格 / 标点不占格</b>：空格、全角空格、换行、Tab 在格内一律无效，既不填字也不跳格、不会引起移动；需要跳格请用方向键。</li>
+      <li><b>任意括号粘贴</b>：在任何一个括号里一次输入或粘贴多个字（含标点、换行也无妨，工具只取汉字），新字从该格起依次写入并覆盖原有字；末尾放不下的字会提示溢出。输入法一次上屏多个字同样生效。</li>
+      <li><b>覆盖整篇</b>：展开谱面上方「一次填入整首」，粘贴后点「按格填入」，从第一格起重写全篇；在括号里粘贴则从当前格起覆盖其后各格。两者都不会移动后面的字。</li>
       <li>若输入的句子命中收录作品，谱面上方会提示出处，可一键<b>按该作格律切谱并填入整首</b>，或打开诗歌介绍与作者小传；从任意括号输入都会尝试识别。</li>
       <li>方向键 / 退格可跨格移动；点击格位可把右侧查到的字、词插入该处。</li>
       <li><b>撤回</b>：左栏「↶ 撤回」按钮或 <b>Ctrl/⌘ + Z</b> 撤销上一步（连续打字会合并成一步，改完停一下再打则另起一步）；误撤后按 <b>Ctrl/⌘ + Shift + Z</b>（或 Ctrl + Y）恢复。换体裁、换词牌后格位变了，历史会清空。</li>
@@ -3481,7 +3481,8 @@ window.CIPAI = [{"id":"ci_95","name":"浣溪沙","group":"词 · 常用词牌","
       return chs;
     }
     function shiftEnabled() {
-      try { return store.get('poetry-shift') !== '0'; } catch (e) { return true; }
+      // 默认关闭：多字上屏 / 粘贴时就地覆盖，后面的字一律不动（勾选才启用顺延）
+      try { return store.get('poetry-shift') === '1'; } catch (e) { return false; }
     }
 
     function commitText(idx, raw) {
@@ -4360,10 +4361,10 @@ window.CIPAI = [{"id":"ci_95","name":"浣溪沙","group":"词 · 常用词牌","
     var btnBlanks = document.getElementById('btnBlanks');
     if (btnBlanks) btnBlanks.addEventListener('click', function () { openAIModal('blanks'); });
 
-    // 多字上屏 / 粘贴：顺延插入 还是 就地覆盖（默认顺延，选择记在本机）
+    // 多字上屏 / 粘贴：就地覆盖 还是 顺延插入（默认覆盖，选择记在本机）
     var optShift = document.getElementById('optShift');
     if (optShift) {
-      try { optShift.checked = store.get('poetry-shift') !== '0'; } catch (e) { optShift.checked = true; }
+      try { optShift.checked = store.get('poetry-shift') === '1'; } catch (e) { optShift.checked = false; }
       optShift.addEventListener('change', function () {
         try { store.set('poetry-shift', this.checked ? '1' : '0'); } catch (e) { /* 忽略 */ }
         toast(this.checked ? '多字上屏时顺延：后面的字会整体后移' : '多字上屏时覆盖：后面的字不会移动');
